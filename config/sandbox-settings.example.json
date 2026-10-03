@@ -1,0 +1,54 @@
+{
+  "_commentaire": "Profil d'exécution NON supervisée (claude -p, cron, CI). À adapter ; vérifie les clés dans la documentation des settings de Claude Code.",
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.claude/**)",
+      "Edit(**/.claude/settings*.json)",
+      "Edit(**/.mcp.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    "filesystem": {
+      "denyRead": [
+        "~/"
+      ],
+      "allowRead": [
+        "~/dev/extractions",
+        "~/dev/saas-starter-kit/tools",
+        "~/.cache/ms-playwright",
+        "~/.nvm",
+        "~/.local/bin"
+      ]
+    },
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.ssh",
+          "mode": "deny"
+        },
+        {
+          "path": "~/.claude",
+          "mode": "deny"
+        }
+      ]
+    }
+  }
+}

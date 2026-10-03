@@ -38,19 +38,19 @@ Couvre les risques propres au code généré :
 - **Niveaux d'autonomie** : ce que l'agent peut faire seul, avec confirmation, ou jamais.
 - **Supabase RLS** : un test de Row Level Security est obligatoire avant mise en production.
 
-## 5. Sandbox pour les exécutions non supervisées
+## 5. Exécutions non supervisées : profil sandbox
 
-`tools/n8n-sandbox-settings.json` est le profil utilisé quand un workflow lance Claude en tâche de fond : sandbox obligatoire (`failIfUnavailable`), commandes hors sandbox interdites, réseau limité à quelques domaines (npm, Google Fonts, Unsplash), lecture du `~/` interdite sauf une liste blanche, `~/.ssh`, `~/.claude`, `~/.n8n` en refus total, `git push` refusé, et édition de `.mcp.json` et des settings refusée. À reprendre tel quel pour tout agent qui tourne sans toi.
+Si tu lances Claude en tâche de fond (`claude -p`, cron, CI), donne-lui un profil strict. [config/sandbox-settings.example.json](../config/sandbox-settings.example.json) en est un exemple : sandbox obligatoire et sans repli hors sandbox, réseau limité à quelques domaines, lecture du `~/` interdite sauf liste blanche, `~/.ssh` et `~/.claude` en refus total, `git push` refusé, édition de `.mcp.json` et des settings refusée. Adapte les chemins à ta machine et **vérifie les clés dans la documentation des settings de Claude Code** : elles évoluent.
 
-## 6. Réglages à choisir en connaissance de cause (Antigravity)
+## 6. Modes de permission : commence prudent
 
-| Réglage | Valeur de l'auteur | Valeur prudente conseillée |
-|---|---|---|
-| `autoExecutionPolicy` | `CASCADE_COMMANDS_AUTO_EXECUTION_EAGER` (exécute les commandes sans demander) | une politique qui demande confirmation, le temps de comprendre le comportement |
-| `nonWorkspaceFileAccessPolicy` | autorise l'accès hors du projet | refuser |
-| `enableTerminalSandbox` | `false` | `true` si disponible sur ta machine |
+| Réglage | Conseil |
+|---|---|
+| Mode de permission de Claude Code | Garde la validation manuelle des commandes tant que tu n'as pas mis en place deny lists, gitleaks et l'interdiction du push |
+| `permissions.allow` | N'autorise d'avance que des commandes lecture seule (`git status`, `git diff`, `git log`) |
+| Accès hors du dossier du projet | Refuse-le par défaut |
 
-L'auteur a choisi la vitesse après avoir construit les autres garde-fous (deny lists, gitleaks, pas de push). Ne commence pas par là.
+Accélère ensuite, par étapes, en connaissance de cause.
 
 ## 7. Contrôle objectif avant livraison
 
@@ -60,5 +60,5 @@ L'auteur a choisi la vitesse après avoir construit les autres garde-fous (deny 
 
 - [ ] `gitleaks detect --no-git -s . --redact` : aucun résultat
 - [ ] pas de `.env`, `.mcp.json` avec token, `~/.claude.json`, `.credentials.json` dans le dépôt
-- [ ] pas de sauvegarde n8n (`backup-*.json`) : elles peuvent contenir des identifiants
+- [ ] pas d'export d'outil d'automatisation (n8n, Zapier…) : ils peuvent contenir des identifiants
 - [ ] dépôt en **privé** tant que tu n'as pas relu son contenu

@@ -2,44 +2,39 @@
 
 ## L'idée en une phrase
 
-L'humain garde le rôle d'**orchestrateur** (décisions, idées, validation) ; les agents IA exécutent ; un **harness** de règles, de plugins et de garde-fous rend cette exécution fiable, sûre et reproductible.
+L'humain garde le rôle d'**orchestrateur** (décisions, idées, validation) ; l'agent IA exécute ; un **harness** de règles, de plugins et de garde-fous rend cette exécution fiable, sûre et reproductible.
 
 ## Les trois couches
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│ 1. AGENTS        Claude Code        Gemini (Antigravity)   │
-│    qui exécute   build, refactor    assets, refontes, IDE  │
+│ 1. AGENT         Claude Code (CLI ou extension VS Code)    │
+│    qui exécute   build, refactor, audit                    │
 ├────────────────────────────────────────────────────────────┤
 │ 2. HARNESS       plugins (superpowers, ponytail)           │
 │    comment       skills (impeccable, gsap, prompt-master…) │
-│                  règles  (.agents/rules/*.md)              │
+│                  règles  (.claude/rules/*.md)              │
 ├────────────────────────────────────────────────────────────┤
 │ 3. CONTRÔLE      gitleaks + pre-commit, permissions.deny,  │
-│    garde-fous    sandbox, "Porte 1", ledger de coûts       │
+│    garde-fous    sandbox, "Porte 1", suivi des coûts       │
 └────────────────────────────────────────────────────────────┘
 ```
 
-### Couche 1 : les agents
+### Couche 1 : l'agent
 
-| Agent | Où | Usage typique |
-|---|---|---|
-| **Claude Code** | terminal + extension IDE | Construction du code, refactors, audits, orchestration du pipeline |
-| **Gemini** | Antigravity IDE (`agy`) | Génération d'images et de vidéos de référence, refontes créatives, vérification visuelle via le *browser subagent* |
-
-Les deux lisent les mêmes règles : `.agents/rules/` (convention Antigravity) et `AGENTS.md` / `CLAUDE.md` à la racine des projets. `CLAUDE.md` contient simplement `@AGENTS.md`, ce qui garde **une seule source de vérité** pour les deux agents.
+**Claude Code**, en terminal (`claude`) ou via l'extension VS Code. Il lit les règles du projet dans `.claude/rules/` et les instructions de `CLAUDE.md` à la racine : ce sont les deux mécanismes de mémoire qui rendent son comportement reproductible d'un projet à l'autre.
 
 ### Couche 2 : le harness
 
-- **superpowers** impose une méthode : *brainstorming* avant toute création, *writing-plans* avant d'écrire du code, TDD, revue de code, vérification avant de déclarer « terminé ». C'est le plugin qui transforme « un agent qui code » en « un agent qui suit un processus ».
-- **ponytail** est le contrepoids : il force la solution minimale (stdlib avant dépendance, une ligne avant cinquante). Il réduit la dette et le coût en tokens.
-- **Skills de design** (impeccable, gsap-*, frontend-design, ui-ux-pro-max, direction-artistique-premium) donnent aux agents un vocabulaire et des méthodes de design pour éviter les rendus génériques.
-- **Règles** (`.agents/rules/`) : onze fichiers numérotés, chargés à chaque session. Détail dans [03-starter-kit.md](03-starter-kit.md).
-- **prompt-master** : quand l'humain doit écrire un prompt pour un autre outil, ce skill le structure.
+- **superpowers** impose une méthode : *brainstorming* avant toute création, *writing-plans* avant d'écrire du code, TDD, revue de code, vérification avant de déclarer « terminé ».
+- **ponytail** est le contrepoids : il force la solution minimale (bibliothèque standard avant dépendance, une ligne avant cinquante). Il réduit la dette et le coût en tokens.
+- **Skills de design** (impeccable, gsap-*, frontend-design, ui-ux-pro-max, direction-artistique-premium) donnent à l'agent un vocabulaire et des méthodes pour éviter les rendus génériques.
+- **Règles** (`.claude/rules/`) : onze fichiers numérotés. Les règles de design ne se chargent que lorsque des fichiers d'interface sont concernés (en-tête `paths:`), pour économiser du contexte. Détail : [03-starter-kit.md](03-starter-kit.md).
+- **prompt-master** : quand tu dois écrire un prompt pour un autre outil, ce skill le structure.
 
 ### Couche 3 : le contrôle
 
-Voir [04-securite.md](04-securite.md). En résumé : aucun secret commité (gitleaks en pre-commit), l'agent ne peut pas lire `.env` ni les clés, pas de push automatique, sandbox pour les exécutions non supervisées, et un contrôle objectif de qualité (« Porte 1 ») avant de considérer un build comme livrable.
+Voir [04-securite.md](04-securite.md). En résumé : aucun secret commité (gitleaks en pre-commit), l'agent ne peut pas lire `.env` ni les clés, pas de push automatique, et un contrôle objectif de qualité (« Porte 1 ») avant de considérer un build comme livrable.
 
 ## Flux de travail d'un projet
 
@@ -53,7 +48,6 @@ spec validée
 projet prêt
    │
    ▼  [vitrine] direction-artistique-premium → 3 directions → choix
-   │            (+ génération d'assets par Gemini)
    ▼  superpowers:writing-plans → TDD → implémentation
 build
    │
@@ -63,15 +57,13 @@ build
 livraison
 ```
 
-## Pourquoi ces choix (décisions prises)
+## Pourquoi ces choix
 
 - **Règles en fichiers numérotés plutôt qu'un gros prompt** : chargement automatique, versionnable, modifiable par morceaux.
-- **Un seul fichier de règles pour deux agents** (`@AGENTS.md`) : évite la dérive entre Claude et Gemini.
 - **impeccable installé par projet, pas globalement** : son état (PRODUCT.md, DESIGN.md) est propre à chaque projet.
-- **Pas de skill « always-on » en doublon** : `taste-skill` et les skills d'animation d'emilkowalski ne sont pas installés en permanence, pour éviter les conflits avec impeccable.
-- **orca** et **loop-engineering** sont écartés pour l'instant, à réévaluer quand plusieurs projets clients tournent en parallèle.
-- **Stack figée pour les vitrines** : Next.js (App Router) + TypeScript + Tailwind + GSAP + Three.js, gestionnaire pnpm. Moins de choix = plus de cohérence entre projets.
+- **Pas de skill « always-on » en doublon** : évite les conflits entre skills de design qui donnent des consignes contradictoires.
+- **Stack figée pour les vitrines** : Next.js (App Router) + TypeScript + Tailwind + GSAP + Three.js, pnpm. Moins de choix = plus de cohérence entre projets.
 
 ## Ce que tu peux changer sans casser le reste
 
-La stack (Next.js → Astro, Vite…), le pays légal, le profil de goût, les skills de design. Ce qu'il vaut mieux garder : la discipline commit/tests/gitleaks, la séparation règles/agents, l'interdiction du push automatique.
+La stack (Next.js → Astro, Vite…, via `rules-extensions/`), le cadre légal, ton profil de goût, les skills de design. Ce qu'il vaut mieux garder : la discipline commit/tests/gitleaks et l'interdiction du push automatique.

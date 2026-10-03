@@ -1,8 +1,0 @@
-# Consignes globales pour Gemini (Antigravity)
-
-Copie ce fichier vers ~/.gemini/GEMINI.md si tu veux des consignes valables pour tous tes projets.
-Les règles propres à un projet vont dans .agents/rules/ et AGENTS.md, pas ici.
-
-- Réponds en français (ou ta langue de travail).
-- Lis .agents/rules/ avant d'écrire du code dans un projet.
-- Pas de git push sans accord explicite.

@@ -47,9 +47,9 @@ base() {
   say "uv + Graphify (sans sudo)"
   have uv || run bash -c "curl -LsSf https://astral.sh/uv/install.sh | sh"
   export PATH="$HOME/.local/bin:$PATH"
-  have graphify || run uv tool install graphifyy || warn "Graphify non installé (voir docs/08)"
+  have graphify || run uv tool install graphifyy || warn "Graphify non installé (voir docs/07)"
   echo "    ccusage : aucun install, utilise : npx ccusage@latest daily"
-  echo "    Graphify : 'graphify install' NON lancé (modifie CLAUDE.md et hooks) : voir docs/08"
+  echo "    Graphify : 'graphify install' NON lancé (modifie CLAUDE.md et hooks) : voir docs/07"
 
   say "pre-commit"
   have pre-commit || run pipx install pre-commit
@@ -79,16 +79,10 @@ claude_layer() {
     echo "    ~/.claude/settings.json existe : fusion manuelle avec config/claude-settings.example.json (rien écrasé)"
   fi
 
-  if have agy; then
-    run agy plugin install https://github.com/obra/superpowers || warn "agy superpowers : échec"
-    run agy plugin install https://github.com/DietrichGebert/ponytail || warn "agy ponytail : échec"
-  else
-    echo "    agy absent : installe Antigravity (voir docs/02), puis relance --claude"
-  fi
 }
 
 kit() {
-  say "Dépôts tiers (voir docs/07-depots-git.md) dans ~/dev/_sources"
+  say "Dépôts tiers (voir docs/06-depots-git.md) dans ~/dev/_sources"
   mkdir -p "$HOME/dev/_sources"; cd "$HOME/dev/_sources"
   # nom|url|commit épinglé (vide = dernière version)
   for r in \
@@ -100,15 +94,18 @@ kit() {
     [ -d "$name" ] || run git clone "$url" "$name" || { warn "clone $name échoué"; continue; }
     [ -z "$sha" ] || ( cd "$name" && git checkout -q "$sha" ) || warn "commit $sha introuvable pour $name"
   done
-  echo "    Skills à copier dans le kit : voir docs/07-depots-git.md (parcours chaque SKILL.md avant de copier)."
+  echo "    Skills à copier dans le kit : voir docs/06-depots-git.md (parcours chaque SKILL.md avant de copier)."
 
-  say "Starter kit de l'auteur vers $KIT_DST"
+  say "Starter kit vers $KIT_DST"
   if [ -d "$KIT_DST" ]; then
     echo "    $KIT_DST existe déjà : rien cloné"
   else
     run git clone "$STARTER_KIT_REPO" "$KIT_DST" || { warn "clone du kit impossible (gh auth login fait ? invitation de collaborateur acceptée ?)"; return 0; }
   fi
   [ -f "$HOME/dev/PORTS.md" ] || printf '# Registre des ports\n\n| Port | Projet | Service | Type |\n|---|---|---|---|\n' > "$HOME/dev/PORTS.md"
+  mkdir -p "$HOME/dev/references-maison/gout"
+  [ -f "$HOME/dev/references-maison/INDEX.md" ] || printf '# Références visuelles\n\n(Une ligne par référence : nom, fichier de capture, ce que tu admires.)\n' > "$HOME/dev/references-maison/INDEX.md"
+  [ -f "$HOME/dev/references-maison/LIVRES.md" ] || printf '# Projets livrés (registre anti-clone)\n\n| Date | Slug | Polices | Couleur dominante |\n|---|---|---|---|\n' > "$HOME/dev/references-maison/LIVRES.md"
 
   export NVM_DIR="$HOME/.nvm"; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
   if have npm && [ -f "$KIT_DST/tools/extract-design-system/package.json" ]; then

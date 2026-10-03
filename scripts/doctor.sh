@@ -33,7 +33,6 @@ gh auth status >/dev/null 2>&1 && echo "OK       gh auth" || { echo "MANQUANT gh
 
 echo "== Agents"
 chk claude "claude --version"
-chk agy    "agy --version"
 
 echo "== Plugins et skills Claude Code"
 S="$HOME/.claude/settings.json"
@@ -44,7 +43,7 @@ done
 
 echo "== Starter kit"
 K="$HOME/dev/saas-starter-kit"
-if [ -d "$K/.agents/rules" ]; then echo "OK       $K ($(ls "$K/.agents/rules" | wc -l) règles)"; else echo "MANQUANT $K"; miss=$((miss+1)); fi
+if [ -d "$K/.claude/rules" ]; then echo "OK       $K ($(ls "$K/.claude/rules" | wc -l) règles)"; else echo "MANQUANT $K"; miss=$((miss+1)); fi
 [ -d "$K/tools/extract-design-system/node_modules" ] && echo "OK       extract-design-system (deps)" || echo "A FAIRE  npm ci dans tools/extract-design-system"
 
 echo

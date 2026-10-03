@@ -1,4 +1,4 @@
-# 08. Optimisation des tokens et observabilité
+# 07. Optimisation des tokens et observabilité
 
 Évaluation d'outils candidats face au harness existant (superpowers + ponytail + règles + deny lists). Principe appliqué : **n'ajouter que ce qui apporte une capacité nouvelle**, sans doublon ni conflit avec l'existant.
 
@@ -6,8 +6,8 @@
 
 | Outil | Dépôt | Verdict | Raison |
 |---|---|---|---|
-| **ccusage** | [ryoppippi/ccusage](https://github.com/ryoppippi/ccusage) | **Installé** | Lit les logs locaux (aucune clé API) et chiffre l'usage par jour, session, modèle et fenêtre de 5 h. Couvre Claude Code **et** Antigravity. Complète le ledger n8n et prévient les limites de session |
-| **Graphify** | [safishamsi/graphify](https://github.com/safishamsi/graphify) | **Installé** | Capacité nouvelle : graphe de connaissances d'un code (AST local, sans LLM). Réduit l'exploration à l'aveugle sur gros projets et projets existants (« baseline d'audit »). Supporte Claude Code et Antigravity |
+| **ccusage** | [ryoppippi/ccusage](https://github.com/ryoppippi/ccusage) | **Installé** | Lit les logs locaux de Claude Code (aucune clé API) et chiffre l'usage par jour, session, modèle et fenêtre de 5 h. Prévient les limites de session et révèle où partent les tokens |
+| **Graphify** | [safishamsi/graphify](https://github.com/safishamsi/graphify) | **Installé** | Capacité nouvelle : graphe de connaissances d'un code (AST local, sans LLM). Réduit l'exploration à l'aveugle sur gros projets et projets existants (« baseline d'audit »). Supporte Claude Code |
 | **RTK** | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | **Optionnel** | Compresse les sorties Bash de 60 à 90 %. Mais il réécrit chaque commande via un hook PreToolUse : interaction à tester avec les règles `deny` (`Bash(git push *)`) et les scripts qui lisent des sorties brutes (`porte1-check.sh`). À essayer sur un projet jetable d'abord |
 | **Caveman** | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Écarté | Réponses télégraphiques : en conflit avec le style pédagogique détaillé demandé dans `CONTEXT`. Ponytail couvre déjà la sobriété du code. Utile seulement pour des agents de fond (pipeline n8n) où personne ne lit la prose |
 | **Karpathy skills** | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (anciennement forrestchang) | Écarté | Quatre principes (réfléchir avant de coder, simplicité, changements chirurgicaux, objectifs vérifiables) déjà couverts par ponytail et superpowers (brainstorming, vérification avant complétion) |
@@ -51,7 +51,7 @@ graphify explain "NomDuNoeud"
 
 Résultat dans `graphify-out/` (`graph.json`, `graph.html` interactif, `GRAPH_REPORT.md`) : **ajoute `graphify-out/` au `.gitignore`**.
 
-**À ne pas faire sans comprendre** : `graphify install` (et `graphify hook install`) modifient la configuration de l'agent : création/édition de `CLAUDE.md`, hooks PreToolUse, hooks git post-commit. Lance-les projet par projet, en connaissance de cause, jamais en global d'emblée. Pour Antigravity : `graphify antigravity install`.
+**À ne pas faire sans comprendre** : `graphify install` (et `graphify hook install`) modifient la configuration de l'agent : création/édition de `CLAUDE.md`, hooks PreToolUse, hooks git post-commit. Lance-les projet par projet, en connaissance de cause, jamais en global d'emblée.
 
 **Données** : le code est analysé localement (tree-sitter). Seuls docs, PDF et images passent par un modèle (via ton agent, ou une clé API pour `graphify extract`). Les requêtes sont journalisées dans `~/.cache/graphify-queries.log`.
 

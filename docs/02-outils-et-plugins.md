@@ -17,7 +17,7 @@ Pour chaque outil : à quoi il sert, comment l'installer, comment vérifier.
 
 ## Claude Code
 
-Installation : installateur natif (`curl -fsSL https://claude.ai/install.sh | bash`) ou `npm i -g @anthropic-ai/claude-code`. Connexion au premier lancement. L'extension IDE existe pour VS Code et Antigravity (`anthropic.claude-code`).
+Installation : installateur natif (`curl -fsSL https://claude.ai/install.sh | bash`) ou `npm i -g @anthropic-ai/claude-code`. Connexion au premier lancement. L'extension VS Code s'appelle `anthropic.claude-code`.
 
 Réglages de l'auteur (voir [config/claude-settings.example.json](../config/claude-settings.example.json)) :
 
@@ -56,40 +56,26 @@ git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-
 ```
 S'active seulement quand tu demandes explicitement d'écrire ou d'améliorer un prompt pour un outil précis.
 
-**Skills du starter kit** (dans le starter kit `.claude/skills/`, récupérés depuis leurs dépôts : voir [07-depots-git.md](07-depots-git.md) ; copiés dans chaque projet par `n8n-init-project.sh`) : `impeccable`, `frontend-design`, `ui-ux-pro-max`, `direction-artistique-premium`, `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react`, `gsap-plugins`, `gsap-utils`, `gsap-performance`.
+**Skills du starter kit** (dans le starter kit `.claude/skills/`, récupérés depuis leurs dépôts : voir [06-depots-git.md](06-depots-git.md) ; copiés dans chaque projet par `n8n-init-project.sh`) : `impeccable`, `frontend-design`, `ui-ux-pro-max`, `direction-artistique-premium`, `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-react`, `gsap-plugins`, `gsap-utils`, `gsap-performance`.
 
 **impeccable** s'installe aussi par projet : `npx impeccable install`, puis `/impeccable init` (projet neuf) ou `/impeccable document` (projet existant). Autres commandes utiles : `/impeccable audit`, `/impeccable doctor`.
 
-## Antigravity et Gemini
+## Extension VS Code
 
-- **Antigravity IDE** : fork de VS Code avec agents intégrés. Télécharge-le depuis le site officiel de Google. Il installe le CLI `agy`.
-- **Plugins** (mêmes que côté Claude) :
-  ```bash
-  agy plugin install https://github.com/obra/superpowers
-  agy plugin install https://github.com/DietrichGebert/ponytail
-  ```
-  Dans Antigravity, les commandes `/ponytail-*` se tapent comme des messages dans le chat.
-- **Règles** : le dossier `.agents/rules/` d'un projet est chargé automatiquement.
-- **Config globale** : `~/.gemini/config/config.json` (voir [config/antigravity-config.example.json](../config/antigravity-config.example.json)).
-- **`GEMINI.md`** global : `~/.gemini/GEMINI.md`, vide chez l'auteur ; sert aux consignes valables pour tous les projets.
-- **Skills intégrés** d'Antigravity : `agy-customizations`, `antigravity_guide`, `generative_ui`, `migrate-workflows`, `permissioned-github`.
-
-### Extensions de l'IDE
-
-La liste est dans [config/extensions.txt](../config/extensions.txt), séparée en noyau (`core`) et extensions de langage (`optional`). Installation via le panneau Extensions de l'IDE.
+Installe l'extension **Claude Code** (`anthropic.claude-code`) depuis le panneau Extensions de VS Code. Elle utilise le même `~/.claude/settings.json`, les mêmes plugins, skills et règles de projet que le CLI. Autres extensions utiles : [config/extensions.txt](../config/extensions.txt).
 
 ## MCP
 
-Un **MCP** (Model Context Protocol) donne à un agent des outils externes (GitHub, bases de données, navigateur…).
+Un **MCP** (Model Context Protocol) donne à l'agent des outils externes (GitHub, bases de données, navigateur…). Aucun n'est requis par ce harness. Ajoute-en un avec :
 
-| Serveur | Où | Rôle | Remarque |
-|---|---|---|---|
-| **GitHub MCP server** | Antigravity (`~/.gemini/antigravity/mcp/`) | créer branches, PR, issues, fichiers | exige un token GitHub : crée-le toi-même avec les droits minimaux, **ne le colle jamais dans un fichier versionné** |
-| **ponytail-mcp** | fourni dans le plugin ponytail (`ponytail-mcp/`) | expose les règles ponytail via MCP | à activer seulement si ton client MCP n'a pas déjà le plugin |
+```bash
+claude mcp add <nom> --scope user -- <commande>        # global, pour toi
+claude mcp add <nom> --scope project -- <commande>     # partagé via .mcp.json du projet
+```
 
-Configuration côté Antigravity : `~/.gemini/antigravity/mcp_config.json`. Côté Claude Code, ajoute un serveur avec `claude mcp add` (portée `--scope user` pour global, `project` pour partager via `.mcp.json`).
+Candidats utiles : GitHub MCP server ([github/github-mcp-server](https://github.com/github/github-mcp-server), exige un token que tu crées toi-même avec les droits minimaux) ; un MCP de navigateur (Playwright MCP ou Chrome DevTools MCP) pour la vérification visuelle. Vérifie le nom et la syntaxe exacts dans la documentation officielle de chacun avant de les ajouter.
 
-Règle de sécurité du kit : `Edit(**/.mcp.json)` est refusé aux agents non supervisés, car un MCP malveillant ajouté par un agent serait une porte d'entrée.
+Règle de sécurité : ne colle jamais un token dans un fichier versionné, et refuse à un agent non supervisé le droit d'éditer `.mcp.json` (un MCP ajouté par un agent est une porte d'entrée).
 
 ## Vérification globale
 
