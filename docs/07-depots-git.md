@@ -67,6 +67,10 @@ Décisions de l'auteur : `emilkowalski/skills` (usage ponctuel seulement), `tast
 
 Les 11 règles `.agents/rules/`, les scripts `tools/`, le motion kit, le skill `direction-artistique-premium` et les workflows n8n sont le travail personnel de l'auteur. Ils sont fournis à part (dépôt privé du kit) dont l'URL est :
 
-`STARTER_KIT_REPO=<à renseigner par l'auteur>`
+`STARTER_KIT_REPO=https://github.com/Yannick0911/harness-starter-kit-2026-yannick.git`
 
-Sans cette URL, ton Claude installe tout le reste (sections A à C) et te signale que le kit manque. Les docs de ce dépôt ([03-starter-kit.md](03-starter-kit.md)) décrivent ce qu'il contient pour que tu puisses aussi le reconstruire toi-même.
+C'est un dépôt privé : il faut avoir **accepté l'invitation de collaborateur** (email GitHub ou https://github.com/notifications) et être connecté avec `gh auth login`. `install.sh --kit` le clone dans `~/dev/saas-starter-kit`.
+
+L'instantané publié est assaini : pas d'historique git, pas de sauvegardes n8n, pas de rapport de run client, identité git du workflow n8n remplacée par un placeholder (`Votre Nom <vous@example.com>`), chemins personnels remplacés par `$HOME`.
+
+Les docs de ce dépôt ([03-starter-kit.md](03-starter-kit.md)) décrivent ce qu'il contient pour que tu puisses aussi le reconstruire toi-même.

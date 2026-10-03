@@ -77,7 +77,7 @@ Lis [docs/07-depots-git.md](docs/07-depots-git.md) : c'est la liste de **tous le
 ./scripts/install.sh --kit
 ```
 
-Le script clone les dépôts de skills dans `~/dev/_sources` aux commits épinglés, clone le starter kit si l'utilisateur a fourni `STARTER_KIT_REPO` (demande-lui l'URL ; sinon signale que le kit manque), puis installe les dépendances Playwright.
+Le script clone les dépôts de skills dans `~/dev/_sources` aux commits épinglés, clone le starter kit privé (`STARTER_KIT_REPO`, URL par défaut dans le script ; si le clone échoue, vérifie `gh auth status` et que l'invitation de collaborateur est acceptée, ne contourne pas), puis installe les dépendances Playwright.
 
 Ensuite, **toi** : pour chaque dépôt de skills, repère les `SKILL.md` (`find ~/dev/_sources/<dépôt> -name SKILL.md`), **lis-les et inspecte leurs scripts**, résume à l'utilisateur ce qu'ils font, puis copie dans `~/dev/saas-starter-kit/.claude/skills/` (et `.claude/agents/` pour impeccable) ceux de la section B. `prompt-master` et les plugins ont leur propre installation (Phase 2).
 

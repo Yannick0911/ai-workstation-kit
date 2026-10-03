@@ -7,6 +7,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 KIT_DST="$HOME/dev/saas-starter-kit"
 NVM_VERSION="v0.40.3"
+STARTER_KIT_REPO="${STARTER_KIT_REPO:-https://github.com/Yannick0911/harness-starter-kit-2026-yannick.git}"
 
 say()  { printf '\n==> %s\n' "$*"; }
 run()  { printf '    $ %s\n' "$*"; "$@"; }
@@ -104,11 +105,8 @@ kit() {
   say "Starter kit de l'auteur vers $KIT_DST"
   if [ -d "$KIT_DST" ]; then
     echo "    $KIT_DST existe déjà : rien cloné"
-  elif [ -n "${STARTER_KIT_REPO:-}" ]; then
-    run git clone "$STARTER_KIT_REPO" "$KIT_DST"
   else
-    warn "STARTER_KIT_REPO non défini : kit non installé (export STARTER_KIT_REPO=<url> puis relance --kit)"
-    return 0
+    run git clone "$STARTER_KIT_REPO" "$KIT_DST" || { warn "clone du kit impossible (gh auth login fait ? invitation de collaborateur acceptée ?)"; return 0; }
   fi
   [ -f "$HOME/dev/PORTS.md" ] || printf '# Registre des ports\n\n| Port | Projet | Service | Type |\n|---|---|---|---|\n' > "$HOME/dev/PORTS.md"
 
