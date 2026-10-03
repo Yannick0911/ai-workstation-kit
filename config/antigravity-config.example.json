@@ -1,0 +1,9 @@
+{
+  "plugins": {
+    "ponytail": { "enabled": true },
+    "superpowers": { "enabled": true }
+  },
+  "userSettings": {
+    "themeMode": "THEME_MODE_DARK"
+  }
+}

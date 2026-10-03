@@ -1,0 +1,1 @@
+@INSTALL_FOR_CLAUDE.md
