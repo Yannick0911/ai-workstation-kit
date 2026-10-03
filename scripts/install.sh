@@ -43,6 +43,13 @@ base() {
   have node && [ "$(node -v | sed 's/v\([0-9]*\).*/\1/')" -ge 20 ] || { run nvm install 22; run nvm alias default 22; }
   have corepack && run corepack enable pnpm || warn "corepack indisponible : npm i -g pnpm"
 
+  say "uv + Graphify (sans sudo)"
+  have uv || run bash -c "curl -LsSf https://astral.sh/uv/install.sh | sh"
+  export PATH="$HOME/.local/bin:$PATH"
+  have graphify || run uv tool install graphifyy || warn "Graphify non installé (voir docs/08)"
+  echo "    ccusage : aucun install, utilise : npx ccusage@latest daily"
+  echo "    Graphify : 'graphify install' NON lancé (modifie CLAUDE.md et hooks) : voir docs/08"
+
   say "pre-commit"
   have pre-commit || run pipx install pre-commit
   pipx ensurepath >/dev/null 2>&1 || true

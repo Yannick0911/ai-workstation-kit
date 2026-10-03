@@ -94,6 +94,12 @@ cd ~/dev/saas-starter-kit && gitleaks detect --no-git -s . --redact   # doit fin
 ls .agents/rules | wc -l                                              # 11
 ```
 
+## Phase 4 bis : coûts et contexte
+
+Lis [docs/08-optimisation-et-observabilite.md](docs/08-optimisation-et-observabilite.md). `install.sh --base` installe `uv` et Graphify ; ccusage s'utilise via `npx`. **Ne lance pas `graphify install` ni `graphify hook install`** sans l'accord de l'utilisateur : ils modifient `CLAUDE.md` et les hooks. Les outils « optionnels » ou « écartés » de ce document ne s'installent pas sauf demande explicite.
+
+Contrôle : `npx ccusage@latest daily` affiche un tableau ; `graphify update .` dans un petit dossier de code produit `graphify-out/`.
+
 ## Phase 5 : test de bout en bout
 
 Propose à l'utilisateur de créer un projet jetable :

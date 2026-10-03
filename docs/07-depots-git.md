@@ -43,6 +43,9 @@ Avant de copier, parcours chaque skill (`SKILL.md`, scripts) : un skill est du t
 | https://github.com/pre-commit/pre-commit | Exécute gitleaks avant chaque commit | `pipx install pre-commit` |
 | https://github.com/nvm-sh/nvm | Gestion de Node (kit : Node ≥ 20) | script officiel (voir `install.sh`) |
 | https://github.com/microsoft/playwright | Extraction de design et captures (`^1.63`) | `npm ci` dans `tools/extract-design-system`, puis `npx playwright install chromium` |
+| https://github.com/ryoppippi/ccusage | Suivi des coûts/tokens (Claude Code + Antigravity) | `npx ccusage@latest daily` (voir [08](08-optimisation-et-observabilite.md)) |
+| https://github.com/safishamsi/graphify | Graphe de connaissances du code | `uv tool install graphifyy` (voir [08](08-optimisation-et-observabilite.md)) |
+| https://github.com/astral-sh/uv | Gestionnaire d'outils Python, requis pour Graphify | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | https://github.com/n8n-io/n8n | Pipeline d'orchestration (optionnel) | voir [05-pipeline-n8n.md](05-pipeline-n8n.md) |
 | https://github.com/github/github-mcp-server | Serveur MCP GitHub (Antigravity) | voir [02-outils-et-plugins.md](02-outils-et-plugins.md#mcp) |
 
@@ -54,6 +57,9 @@ Ces dépôts ont nourri les règles du kit ; rien à installer, à consulter si 
 - https://github.com/hesreallyhim/awesome-claude-code : ressources Claude Code
 - https://github.com/obviousworks/vibe-coding-ai-rules et https://github.com/yerdaulet-damir/vibe-coding-rules : règles de vibe coding
 - https://github.com/Khalidabdi1/design-ai : design assisté par IA
+- https://github.com/ykdojo/claude-code-tips : 45 conseils Claude Code, status line
+
+Évalués et non installés (voir [08](08-optimisation-et-observabilite.md)) : rtk-ai/rtk (optionnel), JuliusBrussee/caveman, multica-ai/andrej-karpathy-skills, kepano/obsidian-skills.
 
 Décisions de l'auteur : `emilkowalski/skills` (usage ponctuel seulement), `taste-skill` (non installé, redondant avec impeccable), `orca` et `loop-engineering` (écartés pour l'instant).
 

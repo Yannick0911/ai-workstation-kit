@@ -44,6 +44,7 @@ Sans Claude, tu peux lancer toi-même le script :
 | **Sécurité** | gitleaks + pre-commit | Aucun secret ne part dans un commit |
 | | `permissions.deny` par projet | L'agent ne lit jamais `.env`, clés, `node_modules`, etc. |
 | **Automatisation** | scripts `tools/` + pipeline **n8n** | Init de projet, extraction de design, contrôles « Porte 1 », build orchestré |
+| **Coûts & contexte** | **ccusage**, **Graphify** | Suivi des tokens/coûts ; graphe de connaissances du code. Évaluation des alternatives : [docs/08](docs/08-optimisation-et-observabilite.md) |
 | **MCP** | GitHub MCP server (Antigravity), `ponytail-mcp` | Voir [docs/02-outils-et-plugins.md](docs/02-outils-et-plugins.md) |
 
 Détails, pourquoi chaque choix, et comment ils s'articulent : [docs/01-architecture.md](docs/01-architecture.md).
@@ -64,7 +65,8 @@ ai-workstation-kit/
 │   ├── 04-securite.md            garde-fous, permissions, secrets, sandbox
 │   ├── 05-pipeline-n8n.md        pipeline de build automatisé
 │   ├── 06-depannage.md           problèmes connus et solutions
-│   └── 07-depots-git.md          TOUS les dépôts tiers à télécharger (sources, commits)
+│   ├── 07-depots-git.md          TOUS les dépôts tiers à télécharger (sources, commits)
+│   └── 08-optimisation-et-observabilite.md   ccusage, Graphify, RTK… évalués
 ├── config/                   ← configurations d'exemple, sans aucun secret
 │   ├── claude-settings.example.json
 │   ├── claude-project-settings.example.json

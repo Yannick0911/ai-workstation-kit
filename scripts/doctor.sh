@@ -20,6 +20,9 @@ chk python3   "python3 --version"
 chk pipx      "pipx --version"
 chk gitleaks  "gitleaks version"
 chk pre-commit "pre-commit --version"
+export PATH="$HOME/.local/bin:$PATH"
+chk uv        "uv --version"
+chk graphify  "graphify --help"
 chk docker    "docker --version"
 
 if command -v node >/dev/null 2>&1; then
