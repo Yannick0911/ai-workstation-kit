@@ -1,4 +1,4 @@
-# AI Workstation Kit — Reproducible Claude Code & Agentic Dev Environment
+# AI Workstation Kit | Reproducible Claude Code & Agentic Dev Environment
 
 ![Shell](https://img.shields.io/badge/Shell-Bash%2FZsh-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/Workflow-Claude_Code-D97757?style=flat-square)
@@ -40,4 +40,4 @@ flowchart LR
 
 ## Author
 
-Built by **Yannick Sica** — Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
+Built by **Yannick Sica** | Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
