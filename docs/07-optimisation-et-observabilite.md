@@ -24,7 +24,7 @@
 | **Headroom** | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | Écarté | Proxy qui voit tout le trafic pour ~3 % d'économie réelle mesurée (rejeu de 614 M tokens, [codepointer](https://codepointer.dev/p/cutting-llm-token-costs-with-rtk)) |
 | **Everything Claude Code** | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Écarté | ~41 k tokens permanents par session, conflit avec superpowers/ponytail |
 | **BMAD Method** | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | Écarté | Même cycle que superpowers, plus lourd ; deux méthodes en parallèle se contredisent |
-| **Dify / Onyx / Flowise** | — | Écarté | Plateformes serveur ; n8n couvre déjà l'automatisation. Flowise archivé (08/2026) |
+| **Dify / Onyx / Flowise** | - | Écarté | Plateformes serveur ; n8n couvre déjà l'automatisation. Flowise archivé (08/2026) |
 | **NotebookLM skill** | [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) | Écarté | Archivé (09/2026). book-to-skill couvre le besoin en local |
 
 À réévaluer si ton usage change : Caveman si tu lances beaucoup d'agents de fond ; Obsidian si tu montes une base de connaissances ; RTK une fois la facture de tokens identifiée comme un problème (ccusage te le dira).
