@@ -13,8 +13,23 @@
 | **Karpathy skills** | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (anciennement forrestchang) | Écarté | Quatre principes (réfléchir avant de coder, simplicité, changements chirurgicaux, objectifs vérifiables) déjà couverts par ponytail et superpowers (brainstorming, vérification avant complétion) |
 | **Obsidian skills** | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | Écarté | Utile seulement si tu utilises Obsidian comme second cerveau. Rien dans ce harness n'en dépend |
 | **Claude Code tips** | [ykdojo/claude-code-tips](https://github.com/ykdojo/claude-code-tips) | Lecture | 45 conseils, script de status line, plugin `dx`. Aucune installation requise |
+| **claude-code-setup** | plugin officiel (`anthropic-plugin-directory`) | **Installé** | Lecture seule : analyse un projet et recommande 1-2 MCP, hooks, skills, sous-agents. À lancer à chaque nouveau projet : « recommend automations for this project » |
+| **claude-md-management** | plugin officiel (`anthropic-plugin-directory`) | **Installé** | `/revise-claude-md` en fin de session (capture les apprentissages), skill `claude-md-improver` pour auditer les CLAUDE.md. À la demande, zéro coût permanent |
+| **book-to-skill** | [virgiliojr94/book-to-skill](https://github.com/virgiliojr94/book-to-skill) | **Installé** | Transforme PDF/EPUB/DOCX/dossier en skill par chapitres chargés à la demande. Dans `~/.claude/skills/`, deps dans un venv dédié (`env.PYTHON_BIN` de `~/.claude/settings.json`) ; docling et Calibre non installés |
+| **Marketing skills** | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | **Par projet** | 7 sur 44 (`product-marketing`, `seo-audit`, `ai-seo`, `schema`, `copywriting`, `cro`, `site-architecture`) copiés dans le `.claude/skills/` des sites vitrines seulement. `product-marketing` d'abord : les autres lisent son `.agents/product-marketing.md` |
+| **Repomix** | [yamadashy/repomix](https://github.com/yamadashy/repomix) | Optionnel | `npx repomix --compress` (Node ≥ 22) pour envoyer un dépôt entier à une IA web. Claude Code et Graphify couvrent l'usage courant |
+| **Task Observer** | [rebelytics/one-skill-to-rule-them-all](https://github.com/rebelytics/one-skill-to-rule-them-all) | Optionnel | Observe les sessions pour améliorer les skills. Consigne permanente dans CLAUDE.md + journaux : seulement si `/revise-claude-md` ne suffit pas |
+| **OmniRoute** | [diegosouzapw/OmniRoute](https://github.com/diegosouzapw/OmniRoute) | Optionnel, isolé | Routeur vers modèles non-Claude gratuits. Jamais en global, jamais avec un abonnement (interdit par les CGU Anthropic depuis 02/2026), jamais pour du code client sensible (fournisseurs gratuits sans garantie de confidentialité). Voir section dédiée |
+| **claude-mem** | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Écarté | Doublon de la mémoire native de Claude Code ; mémoire hébergée (cmem.ai) par défaut puis consomme le forfait ; jeton crypto associé |
+| **Headroom** | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | Écarté | Proxy qui voit tout le trafic pour ~3 % d'économie réelle mesurée (rejeu de 614 M tokens, [codepointer](https://codepointer.dev/p/cutting-llm-token-costs-with-rtk)) |
+| **Everything Claude Code** | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Écarté | ~41 k tokens permanents par session, conflit avec superpowers/ponytail |
+| **BMAD Method** | [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | Écarté | Même cycle que superpowers, plus lourd ; deux méthodes en parallèle se contredisent |
+| **Dify / Onyx / Flowise** | — | Écarté | Plateformes serveur ; n8n couvre déjà l'automatisation. Flowise archivé (08/2026) |
+| **NotebookLM skill** | [PleasePrompto/notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) | Écarté | Archivé (09/2026). book-to-skill couvre le besoin en local |
 
 À réévaluer si ton usage change : Caveman si tu lances beaucoup d'agents de fond ; Obsidian si tu montes une base de connaissances ; RTK une fois la facture de tokens identifiée comme un problème (ccusage te le dira).
+
+**Skills tiers** : lire `SKILL.md` et scripts avant toute copie. L'audit Snyk « ToxicSkills » (02/2026) a trouvé une faille critique dans 13,4 % des skills publiés.
 
 ## ccusage
 
@@ -64,3 +79,25 @@ rtk discover    # commandes où il aurait économisé
 ```
 
 Teste d'abord **sans** le hook automatique, en préfixant à la main (`rtk git status`). N'active le hook global qu'après avoir vérifié qu'un `git push` reste bloqué par tes règles `deny`.
+
+## OmniRoute (optionnel, isolé)
+
+En conteneur, version épinglée, écoute sur `127.0.0.1` seulement (rien d'exposé au réseau) :
+
+```bash
+V=$(gh api repos/diegosouzapw/OmniRoute/releases/latest --jq .tag_name | sed 's/^v//')
+docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
+  -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data diegosouzapw/omniroute:$V
+```
+
+Puis dans le tableau de bord `http://127.0.0.1:20128` : définir le mot de passe, créer une clé API OmniRoute, ajouter les fournisseurs (clés gratuites créées par toi). **Ne connecte aucun compte Claude/Codex/Copilot par OAuth** (CGU).
+
+Usage, **une session à la fois**, jamais dans `~/.claude/settings.json` :
+
+```bash
+ANTHROPIC_BASE_URL=http://127.0.0.1:20128 ANTHROPIC_AUTH_TOKEN=<clé OmniRoute> claude
+```
+
+Cas d'usage raisonnables : tâches jetables, tests de modèles, agents de fond n8n peu sensibles. Pas pour le code client ni CoteAnalytics.
+
+Désinstallation : `docker rm -f omniroute && docker volume rm omniroute-data`.
